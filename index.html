@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Re:Wear — Peer-to-peer clothing swap platform for students. Swap, don't shop.">
+  <title>Re:Wear — Swap. Don't Shop.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app-bg"></div>
+
+  <div id="app">
+    <div class="phone-shell" id="phone-shell">
+
+      <!-- iOS-style status bar -->
+      <div class="status-bar" id="status-bar">
+        <span class="status-time" id="status-time">9:41</span>
+        <div class="status-icons">
+          <!-- Signal bars -->
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" style="opacity:0.9">
+            <rect x="0"  y="6"  width="3" height="6" rx="1"/>
+            <rect x="4"  y="4"  width="3" height="8" rx="1"/>
+            <rect x="8"  y="2"  width="3" height="10" rx="1"/>
+            <rect x="12" y="0"  width="3" height="12" rx="1"/>
+          </svg>
+          <!-- Battery -->
+          <svg width="22" height="12" viewBox="0 0 22 12" fill="none" style="opacity:0.9">
+            <rect x="0.75" y="0.75" width="17.5" height="10.5" rx="2.25" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="18.5" y="3.5" width="2.5" height="5" rx="1.25" fill="currentColor" opacity="0.5"/>
+            <rect x="2" y="2" width="12" height="8" rx="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Screens container — populated by JS -->
+      <div class="screens-wrap" id="screens-wrap"></div>
+
+      <!-- Bottom navigation -->
+      <nav class="bottom-nav hidden" id="bottom-nav">
+        <button class="nav-btn" data-tab="home" id="nav-home">
+          <span class="nav-icon"></span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-btn" data-tab="browse" id="nav-browse">
+          <span class="nav-icon"></span>
+          <span class="nav-label">Browse</span>
+        </button>
+        <button class="nav-btn nav-center" data-tab="add" id="nav-add">
+          <span class="nav-icon"></span>
+        </button>
+        <button class="nav-btn" data-tab="messages" id="nav-messages">
+          <span class="nav-icon"></span>
+          <span class="nav-label">Messages</span>
+          <span class="nav-badge hidden" id="msg-badge">3</span>
+        </button>
+        <button class="nav-btn" data-tab="profile" id="nav-profile">
+          <span class="nav-icon"></span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+
+    </div><!-- /phone-shell -->
+  </div><!-- /app -->
+
+  <!-- Modal overlay (shared) -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-content" class="modal-content"></div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
